@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors</title>
+
+<style>
+
+/* --- GENERAL STYLE --- */
+body{
+  font-family: Arial;
+  background: #0f172a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  color: white;
+}
+
+.container{
+  background: #1e293b;
+  padding: 30px;
+  border-radius: 15px;
+  width: 500px;
+  max-width: 95%;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+h1{
+  margin-bottom:10px;
+}
+
+h2{
+  color:#facc15;
+  font-weight:normal;
+  margin-bottom:20px;
+}
+
+/* --- BUTTONS --- */
+.controls button, .reset{
+  margin: 10px;
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  background: darkblue;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.controls button:hover, .reset:hover{
+  background: #3b82f6;
+}
+
+/* --- BATTLE LAYOUT --- */
+.battle{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.player, .computer{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.player img, .computer img{
+  width: 75px;
+  border-radius: 25px;
+  border: 5px solid darkblue;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.player img{
+  transform: scaleX(-1);
+}
+
+.computer img{
+  transform: scaleX(1);
+}
+
+.vs{
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* --- RESULT BOX --- */
+.result{
+  margin-top:20px;
+  font-size:18px;
+  background:#1e293b;
+  padding:15px;
+  border-radius:10px;
+  min-height:70px;
+  text-align:center;
+  box-shadow:0 0 10px rgba(0,0,0,0.5);
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+/* --- SCORE --- */
+.score{
+  margin-top:15px;
+  font-size:18px;
+  color:#facc15;
+  font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Rock Paper Scissors</h1>
+<h2>Choose your move below:</h2>
+
+<div class="controls">
+<button onclick="play('rock')">ROCK</button>
+<button onclick="play('paper')">PAPER</button>
+<button onclick="play('scissors')">SCISSORS</button>
+</div>
+
+<div class="battle">
+
+<div class="player">
+<h3>Player</h3>
+<img id="playerImg">
+</div>
+
+<h2 class="vs">VS</h2>
+
+<div class="computer">
+<h3>Computer</h3>
+<img id="computerImg">
+</div>
+
+</div>
+
+<div class="result" id="result">
+Make your move!<br>🪨 📜 ✂️
+</div>
+
+<div class="score">
+Win: <span id="win">0</span> |
+Loss: <span id="loss">0</span> |
+Draw: <span id="draw">0</span>
+</div>
+
+<button class="reset" onclick="resetGame()">Reset Game</button>
+
+</div>
+
+<script>
+
+/* --- VARIABLES --- */
+let win = 0;
+let loss = 0;
+let draw = 0;
+
+/* --- RANDOM IMAGE --- */
+function randomImage(){
+const choices = ["rock","paper","scissors"];
+return choices[Math.floor(Math.random()*3)];
+}
+
+/* --- COMPUTER CHOICE --- */
+function computerChoice(){
+const choices = ["rock","paper","scissors"];
+return choices[Math.floor(Math.random()*3)];
+}
+
+/* --- PLAY FUNCTION --- */
+function play(player){
+
+const computer = computerChoice();
+
+const playerImg = document.getElementById("playerImg");
+const computerImg = document.getElementById("computerImg");
+
+playerImg.src = "images/" + player + ".jpg";
+computerImg.src = "images/" + computer + ".jpg";
+
+let resultText = "";
+
+if(player === computer){
+resultText = "It's a Draw!";
+draw++;
+}
+else if(
+(player==="rock" && computer==="scissors") ||
+(player==="paper" && computer==="rock") ||
+(player==="scissors" && computer==="paper")
+){
+resultText = "You Win!";
+win++;
+}
+else{
+resultText = "You Lose!";
+loss++;
+}
+
+document.getElementById("result").innerHTML =
+"Computer chose <b>"+computer+"</b><br><br>"+resultText;
+
+document.getElementById("win").innerText = win;
+document.getElementById("loss").innerText = loss;
+document.getElementById("draw").innerText = draw;
+
+}
+
+/* --- RESET GAME --- */
+function resetGame(){
+
+win = 0;
+loss = 0;
+draw = 0;
+
+document.getElementById("win").innerText = 0;
+document.getElementById("loss").innerText = 0;
+document.getElementById("draw").innerText = 0;
+
+let randomChoice = randomImage();
+
+document.getElementById("playerImg").src = "images/" + randomChoice + ".jpg";
+document.getElementById("computerImg").src = "images/" + randomChoice + ".jpg";
+
+document.getElementById("result").innerHTML =
+"Make your move!<br>🪨 📜 ✂️";
+
+}
+
+/* --- INITIALIZE --- */
+resetGame();
+
+</script>
+
+</body>
+</html>
